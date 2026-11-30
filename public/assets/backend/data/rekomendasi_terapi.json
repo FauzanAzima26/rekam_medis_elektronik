@@ -1,0 +1,565 @@
+{
+  "metadata": {
+    "title": "Template Terapi Klinik Bonam Medika",
+    "source_files": [
+      "TERAPI KLINIK BONAM MEDIKA(1).pdf",
+      "Terapi Anak(1).pdf"
+    ],
+    "purpose": "Transkripsi template terapi dari PDF ke format JSON untuk referensi internal aplikasi.",
+    "transcription_note": "Nama obat, dosis, frekuensi, dan catatan dipertahankan sesuai teks sumber sejauh terbaca. Isi belum diverifikasi secara klinis dan tidak boleh digunakan sebagai instruksi pemberian obat otomatis."
+  },
+  "terapi_umum": [
+    {
+      "id": "umum_febris",
+      "kategori": "Febris saja",
+      "obat": [
+        "Cipro 2x1",
+        "Dexa 3x1",
+        "Rani 2x1",
+        "Arkavit / B Neuron 2x1",
+        "Pct 3x1"
+      ],
+      "catatan": [
+        "Jika mau injek = Inj. Dexa"
+      ]
+    },
+    {
+      "id": "umum_febris_fatigue_pusing",
+      "kategori": "Febris + fatigue + pusing",
+      "obat": [
+        "Cipro 2x1",
+        "Dexa 3x1",
+        "Rani 2x1",
+        "Nadic 2x1",
+        "Pct 3x1"
+      ],
+      "catatan": [
+        "Jika mau injek = Inj. Dexa"
+      ]
+    },
+    {
+      "id": "umum_batuk_pilek_febris",
+      "kategori": "Batuk + pilek + febris",
+      "obat": [
+        "Cipro 2x1",
+        "Dexa 3x1",
+        "Rani 2x1",
+        "Calortusin 3x1",
+        "Nadic/CTM 2x1"
+      ],
+      "catatan": [
+        "CTM diberi jika batuknya lebih parah",
+        "Nadic diberi jika pegelnya lebih kerasa",
+        "Jika mau injek = Inj. Dexa"
+      ]
+    },
+    {
+      "id": "umum_batuk_berdahak",
+      "kategori": "Batuk berdahak / batuk saja tanpa sakit badan",
+      "obat": [
+        "Cipro 2x1",
+        "Dexa 3x1",
+        "Rani 2x1",
+        "Calortusin 3x1",
+        "Bronkris/acetylcystein 3x1"
+      ],
+      "catatan": [
+        "Jika dahaknya banyak Acetyl, jika dahak sedikit Bronkis",
+        "Catatan sumber: (Inj. Dexa)"
+      ]
+    },
+    {
+      "id": "umum_cefalgia",
+      "kategori": "Cefalgia saja",
+      "obat": [
+        "Nadic 2x1",
+        "Dexa 3x1",
+        "Rani 2x1",
+        "Pct 3x1",
+        "CTM 3x1"
+      ],
+      "catatan": [
+        "CTM diberikan jika nyeri kepala/pusing tidak berkurang",
+        "Catatan injeksi pada sumber: (Inj.Keto)"
+      ]
+    },
+    {
+      "id": "umum_nyeri_anggota_badan",
+      "kategori": "Nyeri kaki, sakit badan, sakit kepala atau sejenisnya",
+      "obat": [
+        "Nadic 2x1",
+        "Pct 3x1",
+        "Dexa 3x1",
+        "Ranitidin 2x1",
+        "B neuron/arkavit 2x1"
+      ],
+      "catatan": [
+        "Jika disertai kaku otot vit diganti Eperison 3x1",
+        "Jika mau injek = Inj.Keto"
+      ]
+    },
+    {
+      "id": "umum_vertigo",
+      "kategori": "Vertigo (mual muntah)",
+      "obat": [
+        "Betahistin 2x1",
+        "Dexa 3x1",
+        "Pct 3x1",
+        "Ranitidin 2x1",
+        "Ctm 3x1 atau Nadic 2x1"
+      ],
+      "catatan": [
+        "Utamkan ctm jika lebih kepusing bukan sakit kepala",
+        "Jika mau injek = Inj. Dexa+Drill"
+      ]
+    },
+    {
+      "id": "umum_nyeri_perut",
+      "kategori": "Nyeri perut saja",
+      "obat": [
+        "Ranitidin/OMZ 2x1 (tergantung biasa yg diminum kalo gada rani)",
+        "Antasid 3x1",
+        "Papaverin 2x1 (jika nyerinya agak berat)",
+        "Pct 3 x 1 nyeri"
+      ],
+      "catatan": [
+        "Jika mau injek = Inj. Rani+Keto atau Inj.Rani",
+        "Jika disertai mual/muntah: Vosea tab 3 x 1"
+      ]
+    },
+    {
+      "id": "umum_nyeri_badan_perut",
+      "kategori": "Nyeri badan yang disertai nyeri perut / ulu hati",
+      "obat": [
+        "Nadic 2x1",
+        "Pct 3x1",
+        "Dexa 3x1",
+        "Rani 2x1",
+        "B.Neuron / Arkavit 3x1 atau Antasid 3x1"
+      ],
+      "catatan": [
+        "Antasid 3x1 jika nyeri perut agak berat",
+        "Jika mau injek = inj. Rani + Keto"
+      ]
+    },
+    {
+      "id": "umum_gatal_alergi",
+      "kategori": "Gatal-gatal saja seperti biduran/alergi atau sejenisnya tanpa nanah/cenang",
+      "obat": [
+        "CTM 3X1",
+        "DEXA 3X1 (12 buah)",
+        "Rani 2x1 / Anatasid 3x1",
+        "Arkavit 2x1"
+      ],
+      "catatan": [
+        "Jika mau Inj. = Inj.dexa + Drill"
+      ]
+    },
+    {
+      "id": "umum_scabies_sekunder",
+      "kategori": "Scabies sekunder",
+      "obat": [
+        "CTM 3X1",
+        "DEXA 3X1 (12 buah)",
+        "Rani 2x1 / Anatasid 3x1",
+        "Cipro 2x1 (>16th) atau Amox 3x1 (<16th)",
+        "Arkavit 2x1",
+        "Salep CCS+SYNALTEN CREAM"
+      ],
+      "catatan": [
+        "Jika mau Inj. = Inj.Dexa+ Drill"
+      ]
+    },
+    {
+      "id": "umum_diare",
+      "kategori": "Diare",
+      "obat": [
+        "Cipro 2x1",
+        "Dexa 3x1",
+        "Rani 2x1",
+        "Loperamid 2-1-1",
+        "Pct 3x1 atau Calortusin (ada batuk)"
+      ],
+      "catatan": [
+        "Catatan injeksi pada sumber: (Inj.Rani/Keto)"
+      ]
+    },
+    {
+      "id": "umum_dm_sakit_kaki_baal",
+      "kategori": "DM, sakit kaki, baal, dll.",
+      "obat": [
+        "Metformin 2x1 (pertama kalo berobat <300mg/dl) atau 3x1 jika sebaliknya",
+        "Nadic 2x1",
+        "Pct 3x1",
+        "Rani 2x1",
+        "Arkavit/ B.Neuron 2x1",
+        "CTM 2x1 (jika ada gatal)"
+      ],
+      "catatan": [
+        "Jika tidak turun gulanya boleh kombinasi dengan obat Glimepirid"
+      ]
+    },
+    {
+      "id": "umum_dm_batuk_pilek_panas",
+      "kategori": "DM dengan batuk pilek panas",
+      "obat": [
+        "Metformin 2x1/3x1",
+        "Cipro 2x1",
+        "Rani 2x1",
+        "Calortusin 3x1",
+        "B.Neuron / Arkavit 2x1",
+        "Nadic 2x1 (jika sakit badan)",
+        "CTM 2x1 (jika gatal)"
+      ],
+      "catatan": []
+    },
+    {
+      "id": "umum_hipertensi",
+      "kategori": "Hipertensi",
+      "obat": [
+        "Amlodipin 1x5mg (jika tensi 150 -160)",
+        "Amlodioin 1x10mg (jika tensi di atas 160)"
+      ],
+      "catatan": [
+        "Ejaan 'Amlodioin' mengikuti teks sumber."
+      ]
+    },
+    {
+      "id": "umum_disuria",
+      "kategori": "Disuria (susah kencing/sakit saat kencing)",
+      "obat": [
+        "Kejibeling 3x1",
+        "Papaverin 2x1",
+        "Nadic 2x1",
+        "Dexa 3x1",
+        "Rani 2x1"
+      ],
+      "catatan": [
+        "Catatan injeksi pada sumber: (Inj.Keto)"
+      ]
+    },
+    {
+      "id": "umum_hemoroid",
+      "kategori": "Hemorrhoid",
+      "obat": [
+        "Adrome 3x1/2x1 (jika BAB keluar darah)",
+        "Dexa 3x1",
+        "Nadic 2x1",
+        "Papaverin 2x1",
+        "Rani 2x1",
+        "Anti hemoroid supp (malam sebelum tidur)"
+      ],
+      "catatan": [
+        "Catatan injeksi pada sumber: (Inj. Keto)"
+      ]
+    },
+    {
+      "id": "umum_panu_jamuran",
+      "kategori": "Panu/jamuran (Ptyriasis versicolor)",
+      "obat": [
+        "Miconazole zalf",
+        "CTM 3x1 (10)",
+        "Ketoconazole 1x1 (6)",
+        "Rani 2x1",
+        "Arkavit 2x1"
+      ],
+      "catatan": [
+        "Note: Tidak pakai Dexa",
+        "Catatan injeksi pada sumber: (Inj.Drill)"
+      ]
+    },
+    {
+      "id": "umum_herpes_zoster",
+      "kategori": "Herpes zoster (cacar api)",
+      "obat": [
+        "Asiclovir 3x1",
+        "Asiclovir zalf",
+        "Nadic 2x1",
+        "Dexa 3x1",
+        "Pct 3x1",
+        "Rani 2x1"
+      ],
+      "catatan": [
+        "Catatan injeksi pada sumber: (inj.drill)"
+      ]
+    },
+    {
+      "id": "umum_sesak_nafas",
+      "kategori": "Sesak nafas",
+      "obat": [
+        "Cipro 2x1",
+        "Dexa 3x1",
+        "Calortusin / Pct 3x1",
+        "Rani 2x1",
+        "Salbutamol 3x1 atau 2x1"
+      ],
+      "catatan": [
+        "Catatan injeksi pada sumber: (inj. Dexa)"
+      ]
+    },
+    {
+      "id": "umum_hamil_menyusui",
+      "kategori": "Ibu hamil/menyusui",
+      "obat": [
+        "PCT 3 X 1",
+        "AMOX 3 X 1",
+        "ANTASIDA 3 X 1",
+        "VIT VOSEA 2 X 1"
+      ],
+      "catatan": [
+        "Semuanya sesuai indikasi di pilih obat ini",
+        "Lebih sedikit jenisnya lebih bagus",
+        "Utamkan edukasi"
+      ]
+    }
+  ],
+  "terapi_anak": [
+    {
+      "id": "anak_demam",
+      "kategori": "Demam",
+      "kelompok_berat_badan": [
+        {
+          "berat_badan": "5-8 kg",
+          "obat": [
+            "Amox 2 tab",
+            "Dexa 2 tab",
+            "Antasida 2 tab",
+            "Pct 2 tab"
+          ]
+        },
+        {
+          "berat_badan": "9-12 kg",
+          "obat": [
+            "Amox 3 tab",
+            "Dexa 3 tab",
+            "Antasida 3 tab",
+            "Pct 3 tab"
+          ]
+        },
+        {
+          "berat_badan": "13-16 kg",
+          "obat": [
+            "Amox 4 tab",
+            "Dexa 4 tab",
+            "Antasida 4",
+            "Pct 4 tab"
+          ]
+        },
+        {
+          "berat_badan": "17-20 kg",
+          "obat": [
+            "Amox 5 tab",
+            "Dexa 5 tab",
+            "Antasida 5 tab",
+            "Pct 5 tab"
+          ]
+        }
+      ],
+      "catatan": [
+        "Kasih vitamin sirup: 9-12 kg: 3 x ½ CTH",
+        "Kasih vitamin sirup: 13-25 kg: 3 x 1 CTH"
+      ]
+    },
+    {
+      "id": "anak_sirup_di_bawah_1_tahun",
+      "kategori": "Sirup untuk anak <1 tahun",
+      "obat": [
+        "Yusimox/Amoxicilin syrup"
+      ],
+      "aturan_berat_badan": [
+        {
+          "berat_badan": "4-6 kg",
+          "aturan": "3 x ½ CTH"
+        },
+        {
+          "berat_badan": "7-9 kg",
+          "aturan": "3 x ¾ CTH (1 sendok kurang sedikit)"
+        },
+        {
+          "berat_badan": "10-12 kg",
+          "aturan": "3 x 1 CTH"
+        },
+        {
+          "berat_badan": "13-18 kg",
+          "aturan": "3 x 1,5 CTH"
+        },
+        {
+          "berat_badan": "19-25 kg",
+          "aturan": "3 x 2 CTH"
+        }
+      ],
+      "catatan": [
+        "Vosea syrup diberikan untuk anak mual atau muntah: 5-8 kg: 3 x 1/3 CTH",
+        "9-12 kg: 3 x ½ CTH",
+        "13-16 kg: 3 x ¾ CTH (1 sendok kurang sedikit)",
+        "17-24 kg: 3 x 1 CTH",
+        "Jika usia anak >7 tahun dengan BB >20 kg, berikan Vosea Tablet: 3 x ½ tab"
+      ]
+    },
+    {
+      "id": "anak_batuk",
+      "kategori": "Batuk",
+      "durasi_kurang_dari_3_hari": [
+        "Dexa (sesuaikan BB)",
+        "Antasida (sesuaikan BB)",
+        "Calortusin (sesuaikan BB)",
+        "CTM (setengah dari Calortusin)"
+      ],
+      "durasi_lebih_dari_3_hari": [
+        "Amox (sesuaikan BB)",
+        "Dexa (sesuaikan BB)",
+        "Antasida (sesuaikan BB)",
+        "Calortusin (sesuaikan BB)",
+        "CTM (setengah dari Calortusin)"
+      ],
+      "catatan": [
+        "Contoh: jika Calortusin 4 tab, maka CTM 2 tablet"
+      ]
+    },
+    {
+      "id": "anak_diare",
+      "kategori": "Diare",
+      "kelompok_berat_badan": [
+        {
+          "berat_badan": "5-8 kg",
+          "obat": [
+            "Amox 2 tab",
+            "Dexa 2 tab",
+            "Antasida 2 tab",
+            "Pct 2 tab"
+          ]
+        },
+        {
+          "berat_badan": "9-12 kg",
+          "obat": [
+            "Amox 3 tab",
+            "Dexa 3 tab",
+            "Antasida 3 tab",
+            "Pct 3 tab"
+          ]
+        },
+        {
+          "berat_badan": "13-16 kg",
+          "obat": [
+            "Amox 4 tab",
+            "Dexa 4 tab",
+            "Antasida 4",
+            "Pct 4 tab"
+          ]
+        },
+        {
+          "berat_badan": "17-20 kg",
+          "obat": [
+            "Amox 5 tab",
+            "Dexa 5 tab",
+            "Antasida 5 tab",
+            "Pct 5 tab"
+          ]
+        }
+      ],
+      "catatan": [
+        "Jika anak >4 tahun, kasih loperamide ½-½-½",
+        "Jika anak <4 tahun, kasih Zinc 1x1, Lacto B 2 x ½ Sachet",
+        "Jika pasien datang tanpa batuk pilek, PCT kasih aja",
+        "Jika pasien ada batuk pilek, PCT ganti dengan Calortusin"
+      ]
+    },
+    {
+      "id": "anak_scabies",
+      "kategori": "Scabies",
+      "obat": [
+        "Amox (sesuaikan BB)",
+        "Dexa (sesuaikan BB)",
+        "PCT (sesuaikan BB)",
+        "Antasida (sesuaikan BB)",
+        "CTM (sesuaikan BB)"
+      ],
+      "catatan": [
+        "Jika ada batuk pilek, ganti PCT dengan Calortusin (sesuaikan BB)",
+        "CCS 1 x pakai sebelum tidur, dioles di seluruh tubuh, kecuali leher ke atas",
+        "Sinalten 2 x 1 digunakan di tempat yang gatal saja, dipakai besoknya setelah pakai CCS"
+      ]
+    },
+    {
+      "id": "anak_herpes_varisella",
+      "kategori": "Herpes (bulat bergerombol) / Varisella (cacar)",
+      "obat": [
+        "Amox (sesuaikan BB)",
+        "Dexa (sesuaikan BB)",
+        "PCT (sesuaikan BB)",
+        "Antasida (sesuaikan BB)",
+        "CTM (sesuaikan BB)",
+        "Acyclovir (sediaan 200 mg)"
+      ],
+      "aturan_acyclovir_200mg": [
+        {
+          "berat_badan": "<10 kg",
+          "aturan": "3 x ¼ tab"
+        },
+        {
+          "berat_badan": ">10-15 kg",
+          "aturan": "3 x ½ tab"
+        },
+        {
+          "berat_badan": ">16-19 kg",
+          "aturan": "3 x ¾ tab"
+        },
+        {
+          "berat_badan": ">20 kg",
+          "aturan": "3 x 1 tab"
+        }
+      ],
+      "catatan": [
+        "Kasih salap Acyclovir 2 x 1 (di tempat yang gatal)",
+        "Jika sediaannya 400 mg, setengah dari dosis yang di atas",
+        "Contoh pada sumber: Acyclovir 3 x 1 menjadi 3 x ½ tab; jika 3 x ½ menjadi 3 x ¾ tab",
+        "Jika ada batuk pilek, ganti PCT dengan Calortusin (sesuaikan BB)"
+      ]
+    },
+    {
+      "id": "anak_konstipasi",
+      "kategori": "Konstipasi",
+      "obat": [
+        "Dexa (sesuaikan BB)",
+        "PCT (sesuaikan BB)",
+        "Antasida (sesuaikan BB)",
+        "Lacto B 2 x ½ Sachet"
+      ],
+      "catatan": [
+        "Boleh kasih vitamin sirup: 9-12 kg: 3 x ½ CTH",
+        "13-25 kg: 3 x 1 CTH"
+      ]
+    },
+    {
+      "id": "anak_gigitan_serangga",
+      "kategori": "Gigitan serangga",
+      "obat": [
+        "Dexa (sesuaikan BB)",
+        "PCT (sesuaikan BB)",
+        "Antasida (sesuaikan BB)",
+        "CTM (sesuaikan BB)"
+      ],
+      "obat_salep": [
+        "Jika ada luka: Sinalten 2 x 1",
+        "Jika bengkak atau merah saja: Hidrocortison 2 x 1"
+      ],
+      "catatan": [
+        "Jika mau suntik: Dexa + Drill, sesuaikan BB",
+        "BB <15 kg: ¼ amp",
+        "BB >15 kg: ½ amp",
+        "Jika usia di bawah 4 tahun jangan suntik, kasih obat aja"
+      ]
+    },
+    {
+      "id": "anak_sakit_perut",
+      "kategori": "Sakit perut biasa",
+      "obat": [
+        "Dexa (sesuaikan BB)",
+        "Antasida (sesuaikan BB)",
+        "PCT (sesuaikan BB)",
+        "CTM (sesuaikan BB)"
+      ],
+      "catatan": []
+    }
+  ]
+}

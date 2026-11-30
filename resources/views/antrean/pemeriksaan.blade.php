@@ -25,7 +25,10 @@
                     </div>
                 </div>
 
-                <form id="formPemeriksaan">
+                <form id="formPemeriksaan"
+                    action="{{ route('antrean-pemeriksaan.store') }}"
+                    method="POST">
+                    @csrf
                     <input type="hidden" id="pendaftaran_id" name="pendaftaran_id" value="{{ $pendaftaran->id }}">
                     <div class="card-body">
 
@@ -151,6 +154,7 @@
                                     name="diagnosis" rows="3"
                                     placeholder="Masukkan diagnosis pasien"
                                     required></textarea>
+                                <div id="rekomendasiDiagnosis" class="mt-3"></div>
                             </div>
 
                             <div class="col-md-12">
@@ -173,80 +177,6 @@
                         </div>
 
                         <hr class="my-4">
-
-                        {{-- Resep Obat --}}
-                        <div class="d-flex align-items-center justify-content-between mb-3">
-                            <h6 class="fw-semibold mb-0">
-                                <i class="ti ti-pill me-1"></i>
-                                Resep Obat
-                            </h6>
-
-                            <button type="button" class="btn btn-sm btn-outline-primary"
-                                id="btnTambahObat">
-                                <i class="ti ti-plus me-1"></i>
-                                Tambah Obat
-                            </button>
-                        </div>
-
-                        <div id="daftarResepObat">
-                            <div class="resep-obat-item border rounded p-3 mb-3">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <h6 class="mb-0">Obat 1</h6>
-
-                                    <button type="button"
-                                        class="btn btn-sm btn-icon btn-label-danger btnHapusObat"
-                                        title="Hapus obat">
-                                        <i class="ti ti-trash"></i>
-                                    </button>
-                                </div>
-
-                                <div class="row g-3">
-                                    <div class="col-md-4">
-                                        <label class="form-label">Nama Obat</label>
-                                        <select class="form-select nama-obat"
-                                            name="resep[0][obat_id]">
-                                            <option value="">Pilih obat</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="col-md-2">
-                                        <label class="form-label">Dosis</label>
-                                        <input type="text" class="form-control"
-                                            name="resep[0][dosis]"
-                                            placeholder="Contoh: 500 mg">
-                                    </div>
-
-                                    <div class="col-md-2">
-                                        <label class="form-label">Jumlah</label>
-                                        <input type="number" class="form-control"
-                                            name="resep[0][jumlah]" min="1"
-                                            placeholder="Jumlah">
-                                    </div>
-
-                                    <div class="col-md-4">
-                                        <label class="form-label">Aturan Pakai</label>
-                                        <input type="text" class="form-control"
-                                            name="resep[0][aturan_pakai]"
-                                            placeholder="Contoh: 3 kali sehari">
-                                    </div>
-
-                                    <div class="col-md-12">
-                                        <label class="form-label">Catatan Obat</label>
-                                        <input type="text" class="form-control"
-                                            name="resep[0][catatan]"
-                                            placeholder="Contoh: diminum setelah makan">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="alert alert-info d-flex align-items-start gap-2 mb-0">
-                            <i class="ti ti-info-circle ti-md mt-1"></i>
-                            <div>
-                                Resep obat bersifat opsional. Jika pasien tidak
-                                memerlukan obat, bagian ini dapat dikosongkan.
-                            </div>
-                        </div>
 
                     </div>
 

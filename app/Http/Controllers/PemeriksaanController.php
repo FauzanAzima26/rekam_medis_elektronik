@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Pemeriksaan;
 use App\Models\Pendaftaran;
+use id;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class PemeriksaanController extends Controller
 {
@@ -41,7 +45,60 @@ class PemeriksaanController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'pendaftaran_id' => 'required|exists:pendaftarans,id',
+            'keluhan_utama' => 'required|string',
+            'tekanan_darah' => 'nullable|string|max:20',
+            'suhu_tubuh' => 'nullable|numeric|min:0',
+            'berat_badan' => 'nullable|numeric|min:0',
+            'tinggi_badan' => 'nullable|numeric|min:0',
+            'diagnosis' => 'required|string',
+            'tindakan' => 'nullable|string',
+            'catatan' => 'nullable|string',
+
+            'resep' => 'nullable|array',
+            'resep.*.nama_obat' => 'required|string',
+            'resep.*.dosis' => 'nullable|string',
+            'resep.*.jumlah' => 'nullable|string',
+            'resep.*.aturan_pakai' => 'nullable|string',
+            'resep.*.catatan' => 'nullable|string',
+        ]);
+
+        $pendaftaran = Pendaftaran::findOrFail(
+            $validated['pendaftaran_id']
+        );
+
+        if ($pendaftaran->status !== 'Dipanggil') {
+            return back()->with('error', 'Antrean belum siap diperiksa.');
+        }
+
+        if (Pemeriksaan::where('pendaftaran_id', $pendaftaran->id)->exists()) {
+            return back()->with('error', 'Pemeriksaan pasien sudah tersimpan.');
+        }
+
+        DB::transaction(function () use ($validated) {
+            $pemeriksaan = Pemeriksaan::create([
+                'pendaftaran_id' => $validated['pendaftaran_id'],
+                'dokter_id' => Auth::user()->id,
+                'tanggal_pemeriksaan' => now(),
+                'keluhan_utama' => $validated['keluhan_utama'],
+                'tekanan_darah' => $validated['tekanan_darah'] ?? null,
+                'suhu_tubuh' => $validated['suhu_tubuh'] ?? null,
+                'berat_badan' => $validated['berat_badan'] ?? null,
+                'tinggi_badan' => $validated['tinggi_badan'] ?? null,
+                'diagnosis' => $validated['diagnosis'],
+                'tindakan' => $validated['tindakan'] ?? null,
+                'catatan' => $validated['catatan'] ?? null,
+            ]);
+
+            $pemeriksaan->resepObats()->createMany(
+                $validated['resep'] ?? []
+            );
+        });
+
+        return redirect()
+            ->route('antrean-pemeriksaan.index')
+            ->with('success', 'Pemeriksaan berhasil disimpan.');
     }
 
     /**
