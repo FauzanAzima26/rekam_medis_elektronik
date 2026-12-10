@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('no_antrean', 15)->unique();
             $table->string('jenis_kunjungan', 30)->nullable();
             $table->string('keluhan')->nullable();
-            $table->string('status')->default('menunggu');
+            $table->string('status')->default('Menunggu');
             $table->timestamps();
         });
     }
