@@ -26,7 +26,7 @@
                 </div>
 
                 <form id="formPemeriksaan"
-                    action="{{ route('antrean-pemeriksaan.store') }}"
+                    action="{{ route('pemeriksaan.store') }}"
                     method="POST">
                     @csrf
                     <input type="hidden" id="pendaftaran_id" name="pendaftaran_id" value="{{ $pendaftaran->id }}">
@@ -174,6 +174,31 @@
                                     name="catatan" rows="3"
                                     placeholder="Catatan tambahan jika diperlukan"></textarea>
                             </div>
+
+                            {{-- Resep Obat --}}
+                            <div class="col-md-12 mt-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <h6 class="fw-semibold mb-1">
+                                            <i class="ti ti-pill me-1"></i>
+                                            Resep Obat
+                                        </h6>
+                                        <small class="text-muted">
+                                            Masukkan obat yang diresepkan kepada pasien.
+                                        </small>
+                                    </div>
+
+                                    <button type="button" class="btn btn-sm btn-success" id="btnTambahObat">
+                                        <i class="ti ti-plus me-1"></i>
+                                        Tambah Obat
+                                    </button>
+                                </div>
+
+                                <div id="daftarResepObat">
+                                    {{-- Baris resep akan ditambahkan melalui JavaScript --}}
+                                </div>
+                            </div>
+
                         </div>
 
                         <hr class="my-4">

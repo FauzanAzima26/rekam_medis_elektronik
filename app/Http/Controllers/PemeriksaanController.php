@@ -94,6 +94,14 @@ class PemeriksaanController extends Controller
             $pemeriksaan->resepObats()->createMany(
                 $validated['resep'] ?? []
             );
+
+            $pendaftaran = Pendaftaran::findOrFail(
+                $validated['pendaftaran_id']
+            );
+
+            $pendaftaran->update([
+                'status' => 'Selesai',
+            ]);
         });
 
         return redirect()
@@ -106,7 +114,13 @@ class PemeriksaanController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $pemeriksaan = Pemeriksaan::with([
+            'pendaftaran.pasien',
+            'dokter',
+            'resepObats',
+        ])->findOrFail($id);
+
+        return view('antrean.show', compact('pemeriksaan'));
     }
 
     /**

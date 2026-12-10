@@ -36,34 +36,39 @@ $(function () {
                 orderable: false,
                 searchable: false,
                 render: function (data, type, row) {
+                   
                     if (row.status === "Selesai") {
                         return `
-                            <span class="badge bg-label-success">
-                                Selesai
-                            </span>
-                        `;
+                <a
+                    href="/pemeriksaan/${row.pemeriksaan_id}"
+                    class="btn btn-sm btn-info">
+                    <i class="ti ti-eye me-1"></i>
+                    Detail
+                </a>
+            `;
                     }
 
                     if (row.status === "Dipanggil") {
                         return `
-                            <a
-                                href="/pemeriksaan/create?pendaftaran_id=${row.id}"
-                                class="btn btn-sm btn-primary">
-                                <i class="ti ti-stethoscope me-1"></i>
-                                Mulai Pemeriksaan
-                            </a>
-                        `;
+                <a
+                    href="/pemeriksaan/create?pendaftaran_id=${row.id}"
+                    class="btn btn-sm btn-primary">
+                    <i class="ti ti-stethoscope me-1"></i>
+                    Mulai Pemeriksaan
+                </a>
+            `;
                     }
 
+                    // Pasien belum dipanggil
                     return `
-                        <button
-                            type="button"
-                            class="btn btn-sm btn-info btn-panggil"
-                            data-id="${row.id}">
-                            <i class="ti ti-volume me-1"></i>
-                            Panggil
-                        </button>
-                    `;
+            <button
+                type="button"
+                class="btn btn-sm btn-info btn-panggil"
+                data-id="${row.id}">
+                <i class="ti ti-volume me-1"></i>
+                Panggil
+            </button>
+        `;
                 },
             },
         ],

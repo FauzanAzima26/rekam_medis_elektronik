@@ -18,10 +18,14 @@ class AntreanController extends Controller
 
     public function getData()
     {
-        $antrean = Pendaftaran::with('pasien')->orderBy('created_at');
+        $antrean = Pendaftaran::with(['pasien', 'pemeriksaan'])
+            ->orderBy('created_at');
 
         return datatables()->of($antrean)
             ->addIndexColumn()
+            ->addColumn('pemeriksaan_id', function ($row) {
+                return $row->pemeriksaan?->id;
+            })
             ->make(true);
     }
 
