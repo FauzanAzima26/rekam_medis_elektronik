@@ -12,7 +12,7 @@ class ResepsionisController extends Controller
      */
     public function index()
     {
-        return view('dashboard.resepsionis');
+        return view('dashboard.owner');
     }
 
     /**

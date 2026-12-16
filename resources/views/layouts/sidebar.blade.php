@@ -64,5 +64,11 @@
                 <div data-i18n="Antrean Pemeriksaan">Antrean Pemeriksaan</div>
             </a>
         </li>
+        <li class="menu-item {{ request()->routeIs('keuangan.*') ? 'active' : '' }}">
+            <a href="{{ route('keuangan.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-app-window"></i>
+                <div data-i18n="Laporan Keuangan">Laporan Keuangan</div>
+            </a>
+        </li>
     </ul>
 </aside>

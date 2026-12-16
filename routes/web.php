@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AntreanController;
 use App\Http\Controllers\Dashboard\ResepsionisController;
+use App\Http\Controllers\KeuanganController;
 use App\Http\Controllers\PasienController;
 use App\Http\Controllers\PemeriksaanController;
 use App\Http\Controllers\PendaftaranController;
@@ -24,6 +25,8 @@ Route::middleware('auth')->group(function () {
     Route::patch('/antrean-pemeriksaan/{id}/status', [AntreanController::class, 'updateStatus'])->name('antrean-pemeriksaan.updateStatus');
 
     Route::resource('/pemeriksaan', PemeriksaanController::class)->names('pemeriksaan');
+    
+    Route::resource('/keuangan', KeuanganController::class)->names('keuangan');
 });
 
 
