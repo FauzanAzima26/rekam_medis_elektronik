@@ -1,18 +1,32 @@
 <?php
 
-namespace App\Http\Controllers\Dashboard;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
-class ResepsionisController extends Controller
+class DashboardController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        return view('dashboard.owner');
+        $role = Auth::user()->role;
+
+        if ($role === 'OWNER') {
+            return view('dashboard.owner');
+        }
+
+        if ($role === 'RESEPSIONIS') {
+            return view('dashboard.resepsionis');
+        }
+
+        if ($role === 'DOKTER') {
+            return view('dashboard.dokter');
+        }
+
+        abort(403);
     }
 
     /**

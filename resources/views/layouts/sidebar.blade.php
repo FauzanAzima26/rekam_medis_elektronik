@@ -1,3 +1,6 @@
+@php
+use Illuminate\Support\Facades\Auth;
+@endphp
 <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
     <div class="app-brand demo">
         <a href="index.html" class="app-brand-link">
@@ -46,6 +49,8 @@
                 <div data-i18n="Dashboard">Dashboard</div>
             </a>
         </li>
+
+        @if (Auth::user()->role === 'RESEPSIONIS')
         <li class="menu-item {{ request()->routeIs('pasien.*') ? 'active' : '' }}">
             <a href="{{ route('pasien.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-app-window"></i>
@@ -58,17 +63,24 @@
                 <div data-i18n="Pendaftaran Pasien">Pendaftaran Pasien</div>
             </a>
         </li>
+        @endif
+
+        @if (in_array(Auth::user()->role, ['DOKTER', 'RESEPSIONIS']))
         <li class="menu-item {{ request()->routeIs('antrean-pemeriksaan.*') ? 'active' : '' }}">
             <a href="{{ route('antrean-pemeriksaan.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-app-window"></i>
                 <div data-i18n="Antrean Pemeriksaan">Antrean Pemeriksaan</div>
             </a>
         </li>
+        @endif
+
+        @if (Auth::user()->role === 'OWNER')
         <li class="menu-item {{ request()->routeIs('keuangan.*') ? 'active' : '' }}">
             <a href="{{ route('keuangan.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-app-window"></i>
                 <div data-i18n="Laporan Keuangan">Laporan Keuangan</div>
             </a>
         </li>
+        @endif
     </ul>
 </aside>
