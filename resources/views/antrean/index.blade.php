@@ -34,6 +34,8 @@
     </div>
 </div>
 
+@include('antrean.show')
+
 @push('scripts')
 <script src="{{ asset('assets/backend/antreanPemeriksaan.js') }}"></script>
 @endpush

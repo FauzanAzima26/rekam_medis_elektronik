@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('pendaftarans', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('pasien_id')->constrained('pasiens')->restrictOnDelete();
-            $table->date('tanggal_kunjungan')->unique();
+            $table->date('tanggal_kunjungan');
             $table->string('no_antrean', 15)->unique();
             $table->string('jenis_kunjungan', 30)->nullable();
             $table->string('keluhan')->nullable();

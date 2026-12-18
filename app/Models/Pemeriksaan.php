@@ -21,6 +21,10 @@ class Pemeriksaan extends Model
         'diagnosis',
         'tindakan',
         'catatan',
+        'biaya_pemeriksaan',
+        'biaya_tindakan',
+        'biaya_obat',
+        'total_tagihan',
     ];
 
     protected $casts = [

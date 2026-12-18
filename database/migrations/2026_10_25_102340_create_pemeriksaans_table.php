@@ -31,6 +31,10 @@ return new class extends Migration
             $table->text('diagnosis');
             $table->text('tindakan')->nullable();
             $table->text('catatan')->nullable();
+            $table->unsignedBigInteger('biaya_pemeriksaan')->default(0);
+            $table->unsignedBigInteger('biaya_tindakan')->default(0);
+            $table->unsignedBigInteger('biaya_obat')->default(0);
+            $table->unsignedBigInteger('total_tagihan')->default(0);
             $table->timestamps();
         });
     }
