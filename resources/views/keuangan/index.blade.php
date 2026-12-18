@@ -1,13 +1,9 @@
-
 @extends('layouts.app')
 
 @section('content')
-
 <div class="content-wrapper">
-
     <!-- Content -->
     <div class="container-xxl flex-grow-1 container-p-y">
-
         <!-- Page Header -->
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
@@ -16,145 +12,126 @@
                     Ringkasan dan informasi transaksi keuangan klinik.
                 </p>
             </div>
-
-            <button class="btn btn-outline-success">
-                <i class="bx bx-printer me-1"></i>
-                Cetak Laporan
-            </button>
         </div>
 
-        <!-- Filter -->
         <div class="card mb-4">
             <div class="card-body">
-                <form action="#" method="GET">
-                    <div class="row g-3 align-items-end">
-
-                        <div class="col-md-4">
-                            <label class="form-label">Tanggal Mulai</label>
-                            <input type="date" name="tanggal_mulai"
-                                class="form-control">
-                        </div>
-
-                        <div class="col-md-4">
-                            <label class="form-label">Tanggal Akhir</label>
-                            <input type="date" name="tanggal_akhir"
-                                class="form-control">
-                        </div>
-
-                        <div class="col-md-4">
-                            <button type="submit" class="btn btn-success">
-                                <i class="bx bx-filter-alt me-1"></i>
-                                Filter
-                            </button>
-                            <a href="#" class="btn btn-label-secondary">
-                                Reset
-                            </a>
-                        </div>
-
+                {{-- Bagian Filter Tanggal --}}
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label for="tanggal_mulai" class="form-label fw-medium">Tanggal Mulai</label>
+                        <input
+                            type="date"
+                            id="tanggal_mulai"
+                            name="tanggal_mulai"
+                            class="form-control">
                     </div>
-                </form>
+
+                    <div class="col-md-4">
+                        <label for="tanggal_akhir" class="form-label fw-medium">Tanggal Akhir</label>
+                        <input
+                            type="date"
+                            id="tanggal_akhir"
+                            name="tanggal_akhir"
+                            class="form-control">
+                    </div>
+
+                    <div class="col-md-4 text-md-end">
+                        <button type="button" id="btnCetakLaporan" class="btn btn-outline-success">
+                            <i class="ti ti-printer me-1"></i>
+                            Cetak Laporan
+                        </button>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                {{-- Kartu Statistik (4 Kartu Sejajar) --}}
+                <div class="row g-4">
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="card card-border-shadow-primary border shadow-none h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="avatar me-4">
+                                        <span class="avatar-initial rounded bg-label-primary">
+                                            <i class="ti ti-currency-dollar ti-28px"></i>
+                                        </span>
+                                    </div>
+                                    <h4 class="mb-0">Rp 8.000.000</h4>
+                                </div>
+                                <p class="mb-1 fw-medium">Total Pendapatan</p>
+                                <p class="mb-0">
+                                    <small class="text-muted">Berdasarkan transaksi lunas</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="card card-border-shadow-info border shadow-none h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="avatar me-4">
+                                        <span class="avatar-initial rounded bg-label-info">
+                                            <i class="ti ti-transaction-dollar ti-28px"></i>
+                                        </span>
+                                    </div>
+                                    <h4 class="mb-0">8</h4>
+                                </div>
+                                <p class="mb-1 fw-medium">Total Transaksi</p>
+                                <p class="mb-0">
+                                    <small class="text-muted">Seluruh transaksi</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="card card-border-shadow-success border shadow-none h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="avatar me-4">
+                                        <span class="avatar-initial rounded bg-label-success">
+                                            <i class="ti ti-credit-card ti-28px"></i>
+                                        </span>
+                                    </div>
+                                    <h4 class="mb-0">27</h4>
+                                </div>
+                                <p class="mb-1 fw-medium">Transaksi Lunas</p>
+                                <p class="mb-0">
+                                    <small class="text-muted">Pembayaran</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="card card-border-shadow-danger border shadow-none h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="avatar me-4">
+                                        <span class="avatar-initial rounded bg-label-danger">
+                                            <i class="ti ti-credit-card-off ti-28px"></i>
+                                        </span>
+                                    </div>
+                                    <h4 class="mb-0">13</h4>
+                                </div>
+                                <p class="mb-1 fw-medium">Belum Lunas</p>
+                                <p class="mb-0">
+                                    <small class="text-muted">Menunggu pembayaran</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Summary Cards -->
-        <div class="row g-4 mb-4">
-
-            <div class="col-md-6 col-xl-3">
-                <div class="card">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between">
-                            <div>
-                                <span class="text-muted">Total Pendapatan</span>
-                                <h4 class="mb-1 mt-2 text-success">
-                                    Rp 0
-                                </h4>
-                                <small class="text-muted">
-                                    Berdasarkan transaksi lunas
-                                </small>
-                            </div>
-                            <div class="avatar">
-                                <span class="avatar-initial rounded bg-label-success">
-                                    <i class="bx bx-wallet fs-3"></i>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-xl-3">
-                <div class="card">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between">
-                            <div>
-                                <span class="text-muted">Total Transaksi</span>
-                                <h4 class="mb-1 mt-2">0</h4>
-                                <small class="text-muted">
-                                    Seluruh transaksi
-                                </small>
-                            </div>
-                            <div class="avatar">
-                                <span class="avatar-initial rounded bg-label-primary">
-                                    <i class="bx bx-receipt fs-3"></i>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-xl-3">
-                <div class="card">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between">
-                            <div>
-                                <span class="text-muted">Transaksi Lunas</span>
-                                <h4 class="mb-1 mt-2 text-success">0</h4>
-                                <small class="text-muted">
-                                    Pembayaran berhasil
-                                </small>
-                            </div>
-                            <div class="avatar">
-                                <span class="avatar-initial rounded bg-label-success">
-                                    <i class="bx bx-check-circle fs-3"></i>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-xl-3">
-                <div class="card">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between">
-                            <div>
-                                <span class="text-muted">Belum Lunas</span>
-                                <h4 class="mb-1 mt-2 text-danger">0</h4>
-                                <small class="text-muted">
-                                    Menunggu pembayaran
-                                </small>
-                            </div>
-                            <div class="avatar">
-                                <span class="avatar-initial rounded bg-label-danger">
-                                    <i class="bx bx-time-five fs-3"></i>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Transaction Table -->
+        <!-- Tabel Riwayat Transaksi -->
         <div class="card">
-
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h5 class="mb-0">Riwayat Transaksi</h5>
-                <span class="badge bg-label-success">
-                    Data Keuangan
-                </span>
+                <span class="badge bg-label-success">Data Keuangan</span>
             </div>
 
             <div class="table-responsive">
@@ -175,7 +152,7 @@
                     <tbody>
                         <tr>
                             <td colspan="8" class="text-center py-5">
-                                <i class="bx bx-receipt fs-1 text-muted"></i>
+                                <i class="ti ti-receipt fs-1 text-muted"></i>
                                 <p class="text-muted mb-0 mt-2">
                                     Belum ada data transaksi keuangan.
                                 </p>
@@ -190,9 +167,7 @@
                     Data transaksi akan ditampilkan setelah pembayaran dicatat.
                 </small>
             </div>
-
         </div>
-
     </div>
     <!-- / Content -->
 
@@ -209,7 +184,5 @@
     <!-- / Footer -->
 
     <div class="content-backdrop fade"></div>
-
 </div>
-
 @endsection
