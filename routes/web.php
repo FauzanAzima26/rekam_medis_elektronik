@@ -8,6 +8,7 @@ use App\Http\Controllers\PasienController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PemeriksaanController;
 use App\Http\Controllers\PendaftaranController;
+use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -21,6 +22,9 @@ Route::middleware(['auth'])->group(function () {
     // OWNER
     Route::middleware('role:OWNER')->group(function () {
         Route::resource('/keuangan', KeuanganController::class)->names('keuangan');
+
+        Route::get('/users/getData', [UsersController::class, 'getData'])->name('users.getData');
+        Route::resource('/users', UsersController::class)->names('users');
     });
 
     // RESEPSIONIS

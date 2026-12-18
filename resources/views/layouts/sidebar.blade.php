@@ -90,6 +90,12 @@ use Illuminate\Support\Facades\Auth;
                 <div data-i18n="Laporan Keuangan">Laporan Keuangan</div>
             </a>
         </li>
+        <li class="menu-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
+            <a href="{{ route('users.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-app-window"></i>
+                <div data-i18n="Data Users">Data Users</div>
+            </a>
+        </li>
         @endif
     </ul>
 </aside>
