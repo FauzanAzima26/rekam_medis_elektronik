@@ -40,9 +40,8 @@ $(function () {
                         return `
                         <button
                             type="button"
-                            class="btn btn-sm btn-info btn-detail-pemeriksaan"
+                            class="btn btn-sm btn-label-info btn-detail-pemeriksaan"
                             data-id="${row.pemeriksaan_id}">
-                            <i class="ti ti-eye me-1"></i>
                             Detail
                         </button>`;
                     }
@@ -51,7 +50,7 @@ $(function () {
                         return `
                         <a
                             href="/pemeriksaan/create?pendaftaran_id=${row.id}"
-                            class="btn btn-sm btn-primary">
+                            class="btn btn-sm btn-label-primary">
                             <i class="ti ti-stethoscope me-1"></i>
                             Mulai Pemeriksaan
                         </a>`;
@@ -60,7 +59,7 @@ $(function () {
                     return `
                     <button
                         type="button"
-                        class="btn btn-sm btn-info btn-panggil"
+                        class="btn btn-sm btn-label-info btn-panggil"
                         data-id="${row.id}">
                         <i class="ti ti-volume me-1"></i>
                         Panggil

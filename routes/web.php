@@ -5,6 +5,7 @@ use App\Http\Controllers\AntreanController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KeuanganController;
 use App\Http\Controllers\PasienController;
+use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PemeriksaanController;
 use App\Http\Controllers\PendaftaranController;
 use Illuminate\Support\Facades\Route;
@@ -29,6 +30,11 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('/pendaftaran/getData', [PendaftaranController::class, 'getData'])->name('pendaftaran.getData');
         Route::resource('/pendaftaran', PendaftaranController::class)->names('pendaftaran');
+
+        Route::get('/pembayaran/getData', [PembayaranController::class, 'getData'])->name('pembayaran.getData');
+        Route::get('/pembayaran/{id}', [PembayaranController::class, 'show'])->name('pembayaran.show');
+        Route::resource('/pembayaran', PembayaranController::class)->names('pembayaran');
+        Route::post('/pembayaran/konfirmasi', [PembayaranController::class, 'konfirmasi'])->name('pembayaran.konfirmasi');
     });
 
     // DOKTER

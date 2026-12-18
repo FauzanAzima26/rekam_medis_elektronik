@@ -59,7 +59,7 @@ $(function () {
                         <div class="d-inline-flex gap-1">
                             <button
                                 type="button"
-                                class="btn btn-sm btn-icon btn-text-warning waves-effect btn-edit"
+                                class="btn btn-sm btn-icon btn-label-warning waves-effect btn-edit"
                                 title="Edit"
                                 data-id="${row.id}">
                                 <i class="ti ti-edit"></i>
@@ -67,7 +67,7 @@ $(function () {
 
                             <button
                                 type="button"
-                                class="btn btn-sm btn-icon btn-text-danger waves-effect btn-delete"
+                                class="btn btn-sm btn-icon btn-label-danger waves-effect btn-delete"
                                 title="Hapus"
                                 data-id="${row.id}">
                                 <i class="ti ti-trash"></i>

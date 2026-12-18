@@ -74,6 +74,15 @@ use Illuminate\Support\Facades\Auth;
         </li>
         @endif
 
+        @if (Auth::user()->role === 'RESEPSIONIS')
+        <li class="menu-item {{ request()->routeIs('pembayaran.*') ? 'active' : '' }}">
+            <a href="{{ route('pembayaran.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-app-window"></i>
+                <div data-i18n="Pembayaran Pasien">Pembayaran Pasien</div>
+            </a>
+        </li>
+        @endif
+
         @if (Auth::user()->role === 'OWNER')
         <li class="menu-item {{ request()->routeIs('keuangan.*') ? 'active' : '' }}">
             <a href="{{ route('keuangan.index') }}" class="menu-link">
