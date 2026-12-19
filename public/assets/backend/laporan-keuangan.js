@@ -196,6 +196,7 @@ $(function () {
 
     $(document).on("click", ".btn-detail-laporan", function () {
         let id = $(this).data("id");
+        $("#modalDetailLaporan").attr("data-transaksi-id", id);
 
         $.ajax({
             url: `/keuangan/show/${id}`,
@@ -293,6 +294,18 @@ $(function () {
                 });
             },
         });
+    });
+
+    $(document).on("click", "#btnCetakStruk", function () {
+        let id = $("#modalDetailLaporan").attr("data-transaksi-id");
+        let url = $(this).data("url");
+
+        if (!id) {
+            alert("Data transaksi tidak ditemukan.");
+            return;
+        }
+
+        window.open(`${url}/${id}`, "_blank");
     });
 
     // Load statistik pertama kali

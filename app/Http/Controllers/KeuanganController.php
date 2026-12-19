@@ -247,4 +247,32 @@ class KeuanganController extends Controller
             'validated'
         ));
     }
+
+    public function cetakStruk($id)
+    {
+        $data = DB::table('pemeriksaans')
+            ->join('pendaftarans', 'pemeriksaans.pendaftaran_id', '=', 'pendaftarans.id')
+            ->join('pasiens', 'pendaftarans.pasien_id', '=', 'pasiens.id')
+            ->join('pembayarans', 'pemeriksaans.id', '=', 'pembayarans.pemeriksaan_id')
+            ->where('pemeriksaans.id', $id)
+            ->where('pembayarans.status_pembayaran', 'Lunas')
+            ->select(
+                'pemeriksaans.id',
+                'pemeriksaans.total_tagihan',
+                'pendaftarans.no_antrean',
+                'pendaftarans.jenis_kunjungan',
+                'pasiens.no_rm',
+                'pasiens.nama_lengkap',
+                'pembayarans.jumlah_dibayar',
+                'pembayarans.metode_pembayaran',
+                'pembayarans.tanggal_pembayaran'
+            )
+            ->first();
+
+        if (!$data) {
+            abort(404, 'Data pembayaran lunas tidak ditemukan.');
+        }
+
+        return view('keuangan.struk', compact('data'));
+    }
 }

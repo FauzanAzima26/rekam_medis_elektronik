@@ -166,6 +166,12 @@
 
             {{-- Footer --}}
             <div class="modal-footer">
+                <button type="button" class="btn btn-success"
+                    id="btnCetakStruk"
+                    data-url="{{ url('/keuangan/cetak-struk') }}">
+                    <i class="ti ti-printer me-1"></i>
+                    Cetak Struk
+                </button>
                 <button type="button" class="btn btn-label-secondary"
                     data-bs-dismiss="modal">
                     <i class="ti ti-x me-1"></i>
