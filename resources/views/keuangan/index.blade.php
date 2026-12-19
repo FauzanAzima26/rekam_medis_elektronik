@@ -18,7 +18,7 @@
             <div class="card-body">
                 {{-- Bagian Filter Tanggal --}}
                 <div class="row g-3 align-items-end">
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <label for="tanggal_mulai" class="form-label fw-medium">Tanggal Mulai</label>
                         <input
                             type="date"
@@ -27,7 +27,7 @@
                             class="form-control">
                     </div>
 
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <label for="tanggal_akhir" class="form-label fw-medium">Tanggal Akhir</label>
                         <input
                             type="date"
@@ -36,7 +36,14 @@
                             class="form-control">
                     </div>
 
-                    <div class="col-md-4 text-md-end">
+                    <div class="col-md-auto">
+                        <button type="button" id="btnResetTanggal" class="btn btn-label-warning text-dark">
+                            <i class="ti ti-refresh me-1"></i>
+                            Reset
+                        </button>
+                    </div>
+
+                    <div class="col-md ms-md-auto text-md-end">
                         <button type="button" id="btnCetakLaporan" class="btn btn-outline-success">
                             <i class="ti ti-printer me-1"></i>
                             Cetak Laporan
@@ -57,7 +64,7 @@
                                             <i class="ti ti-currency-dollar ti-28px"></i>
                                         </span>
                                     </div>
-                                    <h4 class="mb-0">Rp 8.000.000</h4>
+                                    <h4 class="mb-0" id="totalPendapatan"></h4>
                                 </div>
                                 <p class="mb-1 fw-medium">Total Pendapatan</p>
                                 <p class="mb-0">
@@ -76,7 +83,7 @@
                                             <i class="ti ti-transaction-dollar ti-28px"></i>
                                         </span>
                                     </div>
-                                    <h4 class="mb-0">8</h4>
+                                    <h4 class="mb-0" id="totalTransaksi"></h4>
                                 </div>
                                 <p class="mb-1 fw-medium">Total Transaksi</p>
                                 <p class="mb-0">
@@ -95,7 +102,7 @@
                                             <i class="ti ti-credit-card ti-28px"></i>
                                         </span>
                                     </div>
-                                    <h4 class="mb-0">27</h4>
+                                    <h4 class="mb-0" id="totalTransaksiLunas"></h4>
                                 </div>
                                 <p class="mb-1 fw-medium">Transaksi Lunas</p>
                                 <p class="mb-0">
@@ -114,7 +121,7 @@
                                             <i class="ti ti-credit-card-off ti-28px"></i>
                                         </span>
                                     </div>
-                                    <h4 class="mb-0">13</h4>
+                                    <h4 class="mb-0" id="totalTransaksiBelumLunas"></h4>
                                 </div>
                                 <p class="mb-1 fw-medium">Belum Lunas</p>
                                 <p class="mb-0">
@@ -134,8 +141,8 @@
                 <span class="badge bg-label-success">Data Keuangan</span>
             </div>
 
-            <div class="table-responsive">
-                <table class="table table-hover">
+            <div class="card-datatable table-responsive pt-0">
+                <table class="table table-hover" id="tableKeuangan" data-laporan="{{ route('keuangan.getData') }}" data-statistik="{{ route('keuangan.statistik') }}">
                     <thead>
                         <tr>
                             <th>No.</th>
@@ -186,3 +193,9 @@
     <div class="content-backdrop fade"></div>
 </div>
 @endsection
+
+@include('keuangan.detail')
+
+@push('scripts')
+<script src="{{ asset('assets/backend/laporan-keuangan.js') }}"></script>
+@endpush

@@ -21,6 +21,10 @@ Route::middleware(['auth'])->group(function () {
 
     // OWNER
     Route::middleware('role:OWNER')->group(function () {
+        Route::get('/keuangan/getData', [KeuanganController::class, 'getData'])->name('keuangan.getData');
+        Route::get('/keuangan/statistik', [KeuanganController::class, 'statistik'])->name('keuangan.statistik');
+        Route::get('/keuangan/show/{id}', [KeuanganController::class, 'show'])->name('keuangan.show');
+        Route::get('/keuangan/cetak', [KeuanganController::class, 'cetak'])->name('keuangan.cetak');
         Route::resource('/keuangan', KeuanganController::class)->names('keuangan');
 
         Route::get('/users/getData', [UsersController::class, 'getData'])->name('users.getData');
