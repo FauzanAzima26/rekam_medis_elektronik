@@ -37,6 +37,8 @@
     </div>
 </div>
 
+@include('users._tambahData')
+
 @push('scripts')
 <script src="{{ asset('assets/backend/users.js') }}"></script>
 @endpush
