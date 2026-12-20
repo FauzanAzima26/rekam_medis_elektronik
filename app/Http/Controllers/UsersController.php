@@ -88,24 +88,6 @@ class UsersController extends Controller
         ]);
     }
 
-    public function destroy($id)
-    {
-        $user = User::findOrFail($id);
-
-        if ((string) Auth::id() === (string) $user->id) {
-            return response()->json([
-                'message' => 'Anda tidak dapat menghapus akun sendiri.'
-            ], 403);
-        }
-
-        $user->delete();
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Data pengguna berhasil dihapus.'
-        ]);
-    }
-
     public function show($id)
     {
         $user = User::findOrFail($id);

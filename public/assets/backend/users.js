@@ -55,14 +55,6 @@ $(function () {
                                 data-id="${row.id}">
                                 <i class="ti ti-edit"></i>
                             </button>
-
-                            <button
-                                type="button"
-                                class="btn btn-sm btn-icon btn-label-danger waves-effect btn-delete"
-                                title="Hapus"
-                                data-id="${row.id}">
-                                <i class="ti ti-trash"></i>
-                            </button>
                         </div>
                     `;
                 },
@@ -177,49 +169,6 @@ $(function () {
                         '<i class="ti ti-device-floppy me-1"></i> Simpan User',
                     );
             },
-        });
-    });
-
-    $(document).on("click", ".btn-delete", function () {
-        let id = $(this).data("id");
-
-        Swal.fire({
-            title: "Yakin ingin menghapus pengguna?",
-            text: "Data pengguna akan dihapus.",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonText: "Ya, hapus!",
-            cancelButtonText: "Batal",
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    url: "/users/" + id,
-                    type: "POST",
-                    data: {
-                        _method: "DELETE",
-                        _token: $('meta[name="csrf-token"]').attr("content"),
-                    },
-
-                    success: function (res) {
-                        usersTable.ajax.reload(null, false);
-
-                        Swal.fire(
-                            "Terhapus!",
-                            res.message ?? "Data pengguna berhasil dihapus.",
-                            "success",
-                        );
-                    },
-
-                    error: function (xhr) {
-                        Swal.fire(
-                            "Error",
-                            xhr.responseJSON?.message ??
-                                "Gagal menghapus data pasien.",
-                            "error",
-                        );
-                    },
-                });
-            }
         });
     });
 
