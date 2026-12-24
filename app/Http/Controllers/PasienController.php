@@ -51,7 +51,9 @@ class PasienController extends Controller
             'alamat'        => 'required|string|max:255',
         ]);
 
-        $lastPasien = Pasien::orderByDesc('no_rm')->first();
+        $lastPasien = Pasien::withTrashed()
+            ->orderByDesc('no_rm')
+            ->first();
 
         $nomorUrut = $lastPasien
             ? ((int) substr($lastPasien->no_rm, 3)) + 1

@@ -98,9 +98,9 @@ use Illuminate\Support\Facades\Auth;
         </li>
         @endif
 
-        @if (in_array(Auth::user()->role, ['OWNER', 'RESEPSIONIS']))
-        <li class="menu-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-            <a href="{{ route('users.index') }}" class="menu-link">
+        @if (in_array(Auth::user()->role, ['OWNER', 'RESEPSIONIS', 'DOKTER']))
+        <li class="menu-item {{ request()->routeIs('arsip.*') ? 'active' : '' }}">
+            <a href="{{ route('arsip.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-app-window"></i>
                 <div data-i18n="Arsip">Arsip</div>
             </a>

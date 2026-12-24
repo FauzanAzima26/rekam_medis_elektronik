@@ -2,6 +2,7 @@
 <?php
 
 use App\Http\Controllers\AntreanController;
+use App\Http\Controllers\ArsipController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KeuanganController;
 use App\Http\Controllers\PasienController;
@@ -19,6 +20,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
+    Route::get('/arsip/getData', [ArsipController::class, 'getData'])->name('arsip.getData');
+    Route::resource('/arsip', ArsipController::class)->names('arsip');
+    Route::post('/arsip/{id}/restore', [ArsipController::class, 'restore'])->name('arsip.restore');
+
     // OWNER
     Route::middleware('role:OWNER')->group(function () {
         Route::get('/keuangan/getData', [KeuanganController::class, 'getData'])->name('keuangan.getData');
@@ -30,6 +35,8 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('/users/getData', [UsersController::class, 'getData'])->name('users.getData');
         Route::resource('/users', UsersController::class)->names('users');
+
+        Route::delete('/arsip/{id}', [ArsipController::class, 'destroy'])->name('arsip.destroy');
     });
 
     // RESEPSIONIS
