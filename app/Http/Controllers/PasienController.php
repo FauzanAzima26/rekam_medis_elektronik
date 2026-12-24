@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Pasien;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
 class PasienController extends Controller
@@ -125,28 +127,54 @@ class PasienController extends Controller
     {
         try {
             $pasien = Pasien::findOrFail($id);
-            $pasien->delete();
+
+            $pendaftaranAktif = $pasien->pendaftaran()
+                ->whereIn('status', ['Menunggu', 'Dipanggil'])
+                ->exists();
+
+            if ($pendaftaranAktif) {
+                return response()->json([
+                    'status' => false,
+                    'message' => 'Pasien tidak dapat diarsipkan karena masih memiliki pendaftaran aktif.'
+                ], 422);
+            }
+
+            $tagihanBelumLunas = $pasien->pendaftaran()
+                ->whereHas('pemeriksaan.pembayaran', function ($query) {
+                    $query->where('status_pembayaran', 'Belum Lunas');
+                })
+                ->exists();
+
+            if ($tagihanBelumLunas) {
+                return response()->json([
+                    'status' => false,
+                    'message' => 'Pasien tidak dapat diarsipkan karena masih memiliki tagihan belum lunas.'
+                ], 422);
+            }
+
+            DB::transaction(function () use ($pasien) {
+                $pasien->deleted_by = Auth::user()->id;
+                $pasien->save();
+
+                $pasien->delete();
+            });
 
             return response()->json([
                 'status' => true,
-                'message' => 'Data pasien berhasil dihapus.'
+                'message' => 'Data pasien berhasil diarsipkan.'
             ]);
-        } catch (QueryException $e) {
-            if ($e->errorInfo[1] === 1451) {
-                return response()->json([
-                    'status' => false,
-                    'message' => 'Pasien tidak dapat dihapus karena masih memiliki riwayat kunjungan/pendaftaran di sistem.'
-                ], 422);
-            }
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json([
                 'status' => false,
-                'message' => 'Terjadi kesalahan pada database saat menghapus data.'
-            ], 500);
-        } catch (\Exception $e) {
-            return response()->json([
-                'status' => false,
-                'message' => 'Data pasien tidak ditemukan atau terjadi kesalahan sistem.'
+                'message' => 'Data pasien tidak ditemukan.'
             ], 404);
+        } catch (\Exception $e) {
+            report($e);
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Terjadi kesalahan saat mengarsipkan data pasien.'
+            ], 500);
         }
     }
 }

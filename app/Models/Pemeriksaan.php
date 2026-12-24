@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Pembayaran;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Pemeriksaan extends Model
 {
@@ -47,5 +49,10 @@ class Pemeriksaan extends Model
     public function resepObats()
     {
         return $this->hasMany(ResepObat::class);
+    }
+
+    public function pembayaran(): HasOne
+    {
+        return $this->hasOne(Pembayaran::class, 'pemeriksaan_id');
     }
 }

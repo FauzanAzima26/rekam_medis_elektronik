@@ -40,7 +40,7 @@ return new class extends Migration
                 ->restrictOnDelete();
 
             $table->text('catatan')->nullable();
-
+            $table->softDeletes();
             $table->timestamps();
         });
     }

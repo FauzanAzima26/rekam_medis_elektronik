@@ -50,7 +50,7 @@ use Illuminate\Support\Facades\Auth;
             </a>
         </li>
 
-        @if (Auth::user()->role === 'RESEPSIONIS')
+        @if (in_array(Auth::user()->role, ['OWNER', 'RESEPSIONIS']))
         <li class="menu-item {{ request()->routeIs('pasien.*') ? 'active' : '' }}">
             <a href="{{ route('pasien.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-app-window"></i>
@@ -65,7 +65,7 @@ use Illuminate\Support\Facades\Auth;
         </li>
         @endif
 
-        @if (in_array(Auth::user()->role, ['DOKTER', 'RESEPSIONIS']))
+        @if (in_array(Auth::user()->role, ['OWNER', 'RESEPSIONIS', 'DOKTER']))
         <li class="menu-item {{ request()->routeIs('antrean-pemeriksaan.*') ? 'active' : '' }}">
             <a href="{{ route('antrean-pemeriksaan.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-app-window"></i>
@@ -74,7 +74,7 @@ use Illuminate\Support\Facades\Auth;
         </li>
         @endif
 
-        @if (Auth::user()->role === 'RESEPSIONIS')
+        @if (in_array(Auth::user()->role, ['OWNER', 'RESEPSIONIS']))
         <li class="menu-item {{ request()->routeIs('pembayaran.*') ? 'active' : '' }}">
             <a href="{{ route('pembayaran.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-app-window"></i>
@@ -93,7 +93,16 @@ use Illuminate\Support\Facades\Auth;
         <li class="menu-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
             <a href="{{ route('users.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-app-window"></i>
-                <div data-i18n="Data Users">Data Users</div>
+                <div data-i18n="Manajemen Pengguna">Manajemen Pengguna</div>
+            </a>
+        </li>
+        @endif
+
+        @if (in_array(Auth::user()->role, ['OWNER', 'RESEPSIONIS']))
+        <li class="menu-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
+            <a href="{{ route('users.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-app-window"></i>
+                <div data-i18n="Arsip">Arsip</div>
             </a>
         </li>
         @endif
