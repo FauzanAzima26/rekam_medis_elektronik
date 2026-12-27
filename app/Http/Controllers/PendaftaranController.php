@@ -43,13 +43,13 @@ class PendaftaranController extends Controller
     {
         $validated = $request->validate([
             'pasien_id' => 'required|exists:pasiens,id',
-            'tanggal_kunjungan' => 'required|date',
             'jenis_kunjungan' => 'required|string|max:255',
             'keluhan' => 'required|string',
         ]);
 
-        $tanggal = $validated['tanggal_kunjungan'];
+        $tanggal = today()->toDateString();
 
+        $validated['tanggal_kunjungan'] = $tanggal;
         $validated['no_antrean'] = $this->generateNoAntrean($tanggal);
 
         $pendaftaran = Pendaftaran::create($validated);

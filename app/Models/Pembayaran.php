@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Pembayaran extends Model
 {
@@ -20,7 +21,7 @@ class Pembayaran extends Model
         'catatan',
     ];
 
-    public function pemeriksaan()
+    public function pemeriksaan(): BelongsTo
     {
         return $this->belongsTo(Pemeriksaan::class, 'pemeriksaan_id');
     }

@@ -39,4 +39,8 @@ class Pendaftaran extends Model
     {
         return $this->belongsTo(User::class, 'deleted_by');
     }
+
+    protected $casts = [
+        'tanggal_kunjungan' => 'date',
+    ];
 }

@@ -21,7 +21,15 @@ $(function () {
                 className: "text-center",
                 render: function (data) {
                     if (!data) return "-";
-                    return data.substring(0, 10).split("-").reverse().join("-");
+
+                    const tanggal = new Date(data);
+
+                    return new Intl.DateTimeFormat("id-ID", {
+                        timeZone: "Asia/Jakarta",
+                        day: "2-digit",
+                        month: "2-digit",
+                        year: "numeric",
+                    }).format(tanggal);
                 },
             },
             {
