@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Pasien;
 use App\Models\Pendaftaran;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PendaftaranController extends Controller
 {
@@ -105,23 +106,34 @@ class PendaftaranController extends Controller
     /**
      * Remove the specified resource from storage.
      */
+
     public function destroy(string $id)
     {
-        $pendaftaran = Pendaftaran::findOrFail($id);
+        $pendaftaran = Pendaftaran::with('pemeriksaan')
+            ->findOrFail($id);
+
+        if ($pendaftaran->pemeriksaan) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Pendaftaran memiliki riwayat pemeriksaan dan tidak dapat dihapus.'
+            ], 422);
+        }
+
+        $pendaftaran->deleted_by = Auth::id();
+        $pendaftaran->save();
         $pendaftaran->delete();
 
         return response()->json([
             'status' => true,
-            'message' => 'Data pendaftaran berhasil dihapus'
+            'message' => 'Data pendaftaran berhasil dipindahkan ke Tempat Sampah.'
         ]);
     }
 
     private function generateNoAntrean($tanggal)
     {
-        $jumlah = Pendaftaran::whereDate(
-            'tanggal_kunjungan',
-            $tanggal
-        )->count();
+        $jumlah = Pendaftaran::withTrashed()
+            ->whereDate('tanggal_kunjungan', $tanggal)
+            ->count();
 
         $urutan = $jumlah + 1;
 

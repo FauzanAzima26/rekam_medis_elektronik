@@ -3,21 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pasien;
-use Illuminate\Http\Request;
+use App\Models\Pendaftaran;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
 class ArsipController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         return view('arsip.index');
     }
 
-    public function getData()
+    // DATA PASIEN
+    public function getPasienData()
     {
         $pasien = Pasien::onlyTrashed()
             ->with('deletedBy')
@@ -25,37 +23,45 @@ class ArsipController extends Controller
 
         return DataTables::of($pasien)
             ->addIndexColumn()
-            ->addColumn('pengarsip', function ($row) {
-                return $row->deletedBy->name ?? '-';
-            })
-            ->addColumn('tanggal_arsip', function ($row) {
-                return $row->deleted_at
-                    ? $row->deleted_at->format('d-m-Y H:i')
-                    : '-';
-            })
-            ->addColumn('aksi', function ($row) {
-                return '
-                <button class="btn btn-sm btn-success btn-restore"
-                    data-id="' . $row->id . '">
-                    <i class="ti ti-refresh"></i> Pulihkan
-                </button>
-            ';
-            })
-            ->rawColumns(['aksi'])
+            ->addColumn('pengarsip', fn($row) => $row->deletedBy->name ?? '-')
+            ->addColumn(
+                'tanggal_arsip',
+                fn($row) =>
+                $row->deleted_at?->format('d-m-Y H:i') ?? '-'
+            )
             ->make(true);
     }
 
-    public function restore(string $id)
+    // DATA PENDAFTARAN
+    public function getPendaftaranData()
+    {
+        $pendaftaran = Pendaftaran::onlyTrashed()
+            ->with(['pasien', 'deletedBy'])
+            ->select('pendaftarans.*');
+
+        return DataTables::of($pendaftaran)
+            ->addIndexColumn()
+            ->addColumn('no_rm', fn($row) => $row->pasien->no_rm ?? '-')
+            ->addColumn('nama_pasien', fn($row) => $row->pasien->nama_lengkap ?? '-')
+            ->addColumn('pengarsip', fn($row) => $row->deletedBy->name ?? '-')
+            ->addColumn(
+                'tanggal_arsip',
+                fn($row) =>
+                $row->deleted_at?->format('d-m-Y H:i') ?? '-'
+            )
+            ->make(true);
+    }
+
+    // RESTORE PASIEN
+    public function restorePasien(string $id)
     {
         try {
             DB::transaction(function () use ($id) {
                 $pasien = Pasien::onlyTrashed()->findOrFail($id);
 
                 $pasien->restore();
-
-                $pasien->update([
-                    'deleted_by' => null,
-                ]);
+                $pasien->deleted_by = null;
+                $pasien->save();
             });
 
             return response()->json([
@@ -72,33 +78,104 @@ class ArsipController extends Controller
         }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    // RESTORE PENDAFTARAN
+    public function restorePendaftaran(string $id)
     {
         try {
-            $pasien = Pasien::onlyTrashed()->findOrFail($id);
+            DB::transaction(function () use ($id) {
+                $pendaftaran = Pendaftaran::onlyTrashed()
+                    ->with('pasien')
+                    ->findOrFail($id);
 
-            if ($pasien->pendaftaran()->exists()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Pasien tidak dapat dihapus permanen karena memiliki riwayat pendaftaran.',
-                ], 422);
-            }
+                if (
+                    !$pendaftaran->pasien ||
+                    $pendaftaran->pasien->trashed()
+                ) {
+                    abort(422, 'Pulihkan data pasien terlebih dahulu.');
+                }
 
-            $pasien->forceDelete();
+                $pendaftaran->restore();
+                $pendaftaran->deleted_by = null;
+                $pendaftaran->save();
+            });
 
             return response()->json([
                 'success' => true,
-                'message' => 'Data pasien berhasil dihapus permanen.',
+                'message' => 'Data pendaftaran berhasil dipulihkan.',
             ]);
+        } catch (\Illuminate\Http\Exceptions\HttpResponseException $e) {
+            throw $e;
         } catch (\Exception $e) {
             report($e);
 
             return response()->json([
                 'success' => false,
-                'message' => 'Data pasien gagal dihapus permanen.',
+                'message' => 'Data pendaftaran gagal dipulihkan.',
+            ], 500);
+        }
+    }
+
+    // HAPUS PERMANEN PASIEN
+    public function destroyPasien(string $id)
+    {
+        try {
+            DB::transaction(function () use ($id) {
+                $pasien = Pasien::onlyTrashed()->findOrFail($id);
+
+                if ($pasien->pendaftaran()->exists()) {
+                    abort(422, 'Data pasien tidak dapat dihapus permanen karena masih memiliki riwayat pendaftaran. Riwayat medis harus tetap dipertahankan.');
+                }
+
+                $pasien->forceDelete();
+            });
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Data pasien berhasil dihapus permanen.',
+            ]);
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ], $e->getStatusCode());
+        } catch (\Exception $e) {
+            report($e);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Terjadi kesalahan saat menghapus data pasien.',
+            ], 500);
+        }
+    }
+
+    // HAPUS PERMANEN PENDAFTARAN
+    public function destroyPendaftaran(string $id)
+    {
+        try {
+            DB::transaction(function () use ($id) {
+                $pendaftaran = Pendaftaran::onlyTrashed()
+                    ->with('pemeriksaan')
+                    ->findOrFail($id);
+
+                if ($pendaftaran->pemeriksaan) {
+                    abort(422, 'Pendaftaran memiliki riwayat pemeriksaan dan tidak dapat dihapus permanen.');
+                }
+
+                $pendaftaran->forceDelete();
+            });
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Data pendaftaran berhasil dihapus permanen.',
+            ]);
+        } catch (\Illuminate\Http\Exceptions\HttpResponseException $e) {
+            throw $e;
+        } catch (\Exception $e) {
+            report($e);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Data pendaftaran gagal dihapus permanen.',
             ], 500);
         }
     }

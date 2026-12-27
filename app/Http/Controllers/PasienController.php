@@ -131,6 +131,7 @@ class PasienController extends Controller
             $pasien = Pasien::findOrFail($id);
 
             $pendaftaranAktif = $pasien->pendaftaran()
+                ->whereNull('pendaftarans.deleted_at')
                 ->whereIn('status', ['Menunggu', 'Dipanggil'])
                 ->exists();
 
@@ -142,6 +143,7 @@ class PasienController extends Controller
             }
 
             $tagihanBelumLunas = $pasien->pendaftaran()
+                ->whereNull('pendaftarans.deleted_at')
                 ->whereHas('pemeriksaan.pembayaran', function ($query) {
                     $query->where('status_pembayaran', 'Belum Lunas');
                 })

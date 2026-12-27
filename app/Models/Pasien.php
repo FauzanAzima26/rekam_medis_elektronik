@@ -33,7 +33,8 @@ class Pasien extends Model
 
     public function pendaftaran(): HasMany
     {
-        return $this->hasMany(Pendaftaran::class, 'pasien_id');
+        return $this->hasMany(Pendaftaran::class, 'pasien_id')
+            ->withTrashed();
     }
 
     public function deletedBy(): BelongsTo

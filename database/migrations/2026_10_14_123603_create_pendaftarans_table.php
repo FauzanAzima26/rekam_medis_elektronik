@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('jenis_kunjungan', 30)->nullable();
             $table->string('keluhan')->nullable();
             $table->string('status')->default('Menunggu');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

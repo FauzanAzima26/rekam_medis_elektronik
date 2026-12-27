@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Pembayaran;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Pemeriksaan extends Model
@@ -36,9 +37,9 @@ class Pemeriksaan extends Model
         'tinggi_badan' => 'decimal:2',
     ];
 
-    public function pendaftaran()
+    public function pendaftaran(): BelongsTo
     {
-        return $this->belongsTo(Pendaftaran::class);
+        return $this->belongsTo(Pendaftaran::class, 'pendaftaran_id')->withTrashed();
     }
 
     public function dokter()
