@@ -104,12 +104,12 @@
                         <span class="badge bg-label-primary">7 Hari Terakhir</span>
                     </div>
                     <div class="card-body">
-                        <div class="border rounded d-flex align-items-center justify-content-center"
-                            style="height: 300px;">
-                            <div class="text-center text-muted">
-                                <i class="ti ti-chart-line ti-3x mb-2"></i>
-                                <p class="mb-0">Area Grafik Kunjungan</p>
-                            </div>
+                        <div style="height: 300px; position: relative;">
+                            <canvas
+                                id="chartKunjungan"
+                                data-labels="{{ json_encode($labelKunjungan) }}"
+                                data-values="{{ json_encode($dataKunjungan) }}">
+                            </canvas>
                         </div>
                     </div>
                 </div>
@@ -123,12 +123,12 @@
                         <small class="text-muted">Distribusi status pendaftaran</small>
                     </div>
                     <div class="card-body">
-                        <div class="border rounded d-flex align-items-center justify-content-center"
-                            style="height: 300px;">
-                            <div class="text-center text-muted">
-                                <i class="ti ti-chart-donut-3 ti-3x mb-2"></i>
-                                <p class="mb-0">Area Grafik Donut</p>
-                            </div>
+                        <div style="height: 300px; position: relative;">
+                            <canvas
+                                id="chartStatusKunjungan"
+                                data-labels="{{ json_encode($labelStatus) }}"
+                                data-values="{{ json_encode($dataStatus) }}">
+                            </canvas>
                         </div>
                     </div>
                 </div>
@@ -145,12 +145,12 @@
                         <span class="badge bg-label-success">6 Bulan Terakhir</span>
                     </div>
                     <div class="card-body">
-                        <div class="border rounded d-flex align-items-center justify-content-center"
-                            style="height: 280px;">
-                            <div class="text-center text-muted">
-                                <i class="ti ti-chart-bar ti-3x mb-2"></i>
-                                <p class="mb-0">Area Grafik Pendapatan</p>
-                            </div>
+                        <div style="height: 300px; position: relative;">
+                            <canvas
+                                id="chartPendapatan"
+                                data-labels="{{ json_encode($labelPendapatan) }}"
+                                data-values="{{ json_encode($dataPendapatan) }}">
+                            </canvas>
                         </div>
                     </div>
                 </div>
@@ -166,6 +166,7 @@
 
         <div class="row g-4 mb-6">
 
+            {{-- ANTREAN MENUNGGU --}}
             <div class="col-md-6">
                 <div class="card card-border-shadow-warning border shadow-none h-100">
                     <div class="card-body d-flex align-items-center">
@@ -174,15 +175,21 @@
                                 <i class="ti ti-clock-hour-4 ti-28px"></i>
                             </span>
                         </div>
+
                         <div>
-                            <h4 class="mb-1">{{ number_format($antreanMenunggu, 0, ',', '.') }}</h4>
+                            <h3 class="mb-1">
+                                {{ number_format($antreanMenunggu, 0, ',', '.') }}
+                            </h3>
                             <p class="fw-medium mb-0">Antrean Menunggu</p>
-                            <small class="text-muted">Pasien belum dipanggil</small>
+                            <small class="text-muted">
+                                Pasien belum dipanggil
+                            </small>
                         </div>
                     </div>
                 </div>
             </div>
 
+            {{-- TAGIHAN BELUM LUNAS --}}
             <div class="col-md-6">
                 <div class="card card-border-shadow-danger border shadow-none h-100">
                     <div class="card-body d-flex align-items-center">
@@ -191,10 +198,15 @@
                                 <i class="ti ti-credit-card-off ti-28px"></i>
                             </span>
                         </div>
+
                         <div>
-                            <h4 class="mb-1">{{ number_format($tagihanBelumLunas, 0, ',', '.') }}</h4>
+                            <h3 class="mb-1">
+                                {{ number_format($tagihanBelumLunas, 0, ',', '.') }}
+                            </h3>
                             <p class="fw-medium mb-0">Tagihan Belum Lunas</p>
-                            <small class="text-muted">Memerlukan konfirmasi pembayaran</small>
+                            <small class="text-muted">
+                                Memerlukan konfirmasi pembayaran
+                            </small>
                         </div>
                     </div>
                 </div>
@@ -216,7 +228,7 @@
                     </div>
 
                     <div class="table-responsive">
-                        <table class="table table-hover">
+                        <table class="table table-hover align-middle">
                             <thead>
                                 <tr>
                                     <th>Pasien</th>
@@ -237,8 +249,10 @@
                                         <span class="badge bg-label-warning">Menunggu</span>
                                         @elseif ($item->status === 'Dipanggil')
                                         <span class="badge bg-label-info">Dipanggil</span>
-                                        @else
+                                        @elseif ($item->status === 'Selesai')
                                         <span class="badge bg-label-success">Selesai</span>
+                                        @else
+                                        <span class="badge bg-label-secondary">{{ $item->status }}</span>
                                         @endif
                                     </td>
                                 </tr>
@@ -264,7 +278,7 @@
                     </div>
 
                     <div class="table-responsive">
-                        <table class="table table-hover">
+                        <table class="table table-hover align-middle">
                             <thead>
                                 <tr>
                                     <th>Pasien</th>
@@ -279,7 +293,7 @@
                                         <span class="fw-medium">{{ $item->nama_lengkap }}</span>
                                         <small class="d-block text-muted">{{ $item->no_rm }}</small>
                                     </td>
-                                    <td>{{ $item->diagnosis }}</td>
+                                    <td>{{ $item->diagnosis ?: '-' }}</td>
                                     <td>{{ $item->nama_dokter }}</td>
                                 </tr>
                                 @empty
@@ -302,4 +316,6 @@
     <div class="content-backdrop fade"></div>
 </div>
 
+{{-- CHART.JS --}}
+<script src="{{ asset('assets/backend/dashboard-owner.js') }}"></script>
 @endsection

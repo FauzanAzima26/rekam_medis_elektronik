@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pasien;
-use App\Models\Pembayaran;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -48,7 +47,7 @@ class DashboardController extends Controller
             $kunjunganData = DB::table('pendaftarans')
                 ->selectRaw('DATE(tanggal_kunjungan) as tanggal, COUNT(*) as total')
                 ->whereBetween('tanggal_kunjungan', [
-                    now()->subDays(6)->toDateString(),
+                    today()->subDays(6)->toDateString(),
                     today()->toDateString()
                 ])
                 ->whereNull('deleted_at')
@@ -59,7 +58,7 @@ class DashboardController extends Controller
             $dataKunjungan = [];
 
             for ($i = 6; $i >= 0; $i--) {
-                $tanggal = now()->subDays($i);
+                $tanggal = today()->subDays($i);
 
                 $labelKunjungan[] = $tanggal->translatedFormat('D, d');
                 $dataKunjungan[] = (int) ($kunjunganData[$tanggal->toDateString()] ?? 0);
@@ -70,14 +69,14 @@ class DashboardController extends Controller
             // GRAFIK PENDAPATAN 6 BULAN TERAKHIR
             // ==========================================
 
-            $awalEnamBulan = now()->copy()->subMonths(5)->startOfMonth();
+            $awalEnamBulan = today()->startOfMonth()->subMonths(5);
 
             $pendapatanData = DB::table('pembayarans')
                 ->selectRaw('
-                YEAR(tanggal_pembayaran) as tahun,
-                MONTH(tanggal_pembayaran) as bulan,
-                SUM(jumlah_dibayar) as total
-            ')
+                    YEAR(tanggal_pembayaran) as tahun,
+                    MONTH(tanggal_pembayaran) as bulan,
+                    SUM(jumlah_dibayar) as total
+                ')
                 ->where('status_pembayaran', 'Lunas')
                 ->whereNotNull('tanggal_pembayaran')
                 ->whereBetween('tanggal_pembayaran', [
@@ -92,7 +91,7 @@ class DashboardController extends Controller
             $dataPendapatan = [];
 
             for ($i = 5; $i >= 0; $i--) {
-                $tanggal = now()->subMonths($i);
+                $tanggal = today()->startOfMonth()->subMonths($i);
                 $key = $tanggal->year . '-' . $tanggal->month;
 
                 $labelPendapatan[] = $tanggal->translatedFormat('M Y');
@@ -152,25 +151,29 @@ class DashboardController extends Controller
                 ->limit(5)
                 ->get();
 
-
             // ==========================================
             // PEMANTAUAN OPERASIONAL
             // ==========================================
 
+            // Antrean menunggu
             $antreanMenunggu = DB::table('pendaftarans')
                 ->where('status', 'Menunggu')
                 ->whereNull('deleted_at')
                 ->count();
 
+            // Tagihan belum lunas
             $tagihanBelumLunas = DB::table('pemeriksaans')
-                ->leftJoin('pembayarans', 'pemeriksaans.id', '=', 'pembayarans.pemeriksaan_id')
+                ->leftJoin(
+                    'pembayarans',
+                    'pemeriksaans.id',
+                    '=',
+                    'pembayarans.pemeriksaan_id'
+                )
                 ->where(function ($query) {
                     $query->whereNull('pembayarans.id')
                         ->orWhere('pembayarans.status_pembayaran', 'Belum Lunas');
                 })
-                ->distinct('pemeriksaans.id')
                 ->count('pemeriksaans.id');
-
 
             // ==========================================
             // KIRIM DATA KE VIEW
@@ -203,53 +206,5 @@ class DashboardController extends Controller
         }
 
         abort(403);
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
     }
 }

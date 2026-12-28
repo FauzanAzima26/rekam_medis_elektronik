@@ -127,7 +127,8 @@
     <script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
     <!-- sweetalert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
+    <!-- chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <!-- Main JS -->
     <script src="../../assets/js/main.js"></script>
 
