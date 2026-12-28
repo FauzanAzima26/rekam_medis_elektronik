@@ -16,78 +16,78 @@
         {{-- KPI UTAMA --}}
         <div class="row g-4 mb-6">
 
-            {{-- PENDAFTARAN HARI INI --}}
-            <div class="col-sm-6 col-xl-3">
-                <div class="card card-border-shadow-primary h-100">
-                    <div class="card-body">
-                        <div class="d-flex align-items-center justify-content-between mb-3">
-                            <span class="avatar">
-                                <span class="avatar-initial rounded bg-label-primary">
-                                    <i class="ti ti-users ti-28px"></i>
-                                </span>
-                            </span>
-                            <span class="badge bg-label-primary">Pendaftaran</span>
-                        </div>
-                        <h3 class="mb-1">{{ number_format($pendaftaranHariIni) }}</h3>
-                        <p class="mb-0 fw-medium">Pendaftaran</p>
-                        <small class="text-muted">Seluruh pasien yang mendaftar hari ini</small>
-                    </div>
-                </div>
-            </div>
-
-            {{-- ANTREAN MENUNGGU --}}
+            {{-- ANTREAN HARI INI --}}
             <div class="col-sm-6 col-xl-3">
                 <div class="card card-border-shadow-warning h-100">
                     <div class="card-body">
                         <div class="d-flex align-items-center justify-content-between mb-3">
                             <span class="avatar">
                                 <span class="avatar-initial rounded bg-label-warning">
-                                    <i class="ti ti-clock-hour-4 ti-28px"></i>
+                                    <i class="ti ti-users ti-28px"></i>
                                 </span>
                             </span>
                             <span class="badge bg-label-warning">Antrean</span>
                         </div>
-                        <h3 class="mb-1">{{ number_format($antreanMenunggu) }}</h3>
-                        <p class="mb-0 fw-medium">Antrean Menunggu</p>
-                        <small class="text-muted">Antrean hari ini yang belum dipanggil</small>
+                        <h3 class="mb-1">12</h3>
+                        <p class="mb-0 fw-medium">Antrean Hari Ini</p>
+                        <small class="text-muted">Pasien yang menunggu pelayanan</small>
                     </div>
                 </div>
             </div>
 
-            {{-- SEDANG DILAYANI --}}
+            {{-- PEMERIKSAAN HARI INI --}}
+            <div class="col-sm-6 col-xl-3">
+                <div class="card card-border-shadow-success h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="avatar">
+                                <span class="avatar-initial rounded bg-label-success">
+                                    <i class="ti ti-stethoscope ti-28px"></i>
+                                </span>
+                            </span>
+                            <span class="badge bg-label-success">Pemeriksaan</span>
+                        </div>
+                        <h3 class="mb-1">8</h3>
+                        <p class="mb-0 fw-medium">Pemeriksaan Hari Ini</p>
+                        <small class="text-muted">Pasien yang telah diperiksa hari ini</small>
+                    </div>
+                </div>
+            </div>
+
+            {{-- BELUM DIPERIKSA --}}
             <div class="col-sm-6 col-xl-3">
                 <div class="card card-border-shadow-info h-100">
                     <div class="card-body">
                         <div class="d-flex align-items-center justify-content-between mb-3">
                             <span class="avatar">
                                 <span class="avatar-initial rounded bg-label-info">
-                                    <i class="ti ti-stethoscope ti-28px"></i>
+                                    <i class="ti ti-clock ti-28px"></i>
                                 </span>
                             </span>
                             <span class="badge bg-label-info">Pelayanan</span>
                         </div>
-                        <h3 class="mb-1">{{ number_format($sedangDilayani) }}</h3>
-                        <p class="mb-0 fw-medium">Sedang Dilayani</p>
-                        <small class="text-muted">Pasien hari ini yang sudah dipanggil</small>
+                        <h3 class="mb-1">4</h3>
+                        <p class="mb-0 fw-medium">Belum Diperiksa</p>
+                        <small class="text-muted">Pasien yang belum diperiksa hari ini</small>
                     </div>
                 </div>
             </div>
 
-            {{-- BELUM LUNAS --}}
+            {{-- TOTAL PEMERIKSAAN --}}
             <div class="col-sm-6 col-xl-3">
-                <div class="card card-border-shadow-danger h-100">
+                <div class="card card-border-shadow-primary h-100">
                     <div class="card-body">
                         <div class="d-flex align-items-center justify-content-between mb-3">
                             <span class="avatar">
-                                <span class="avatar-initial rounded bg-label-danger">
-                                    <i class="ti ti-credit-card-off ti-28px"></i>
+                                <span class="avatar-initial rounded bg-label-primary">
+                                    <i class="ti ti-clipboard-check ti-28px"></i>
                                 </span>
                             </span>
-                            <span class="badge bg-label-danger">Pembayaran</span>
+                            <span class="badge bg-label-primary">Riwayat</span>
                         </div>
-                        <h3 class="mb-1">{{ number_format($tagihanBelumLunas) }}</h3>
-                        <p class="mb-0 fw-medium">Tagihan Belum Lunas</p>
-                        <small class="text-muted">Menunggu konfirmasi pembayaran</small>
+                        <h3 class="mb-1">125</h3>
+                        <p class="mb-0 fw-medium">Total Pemeriksaan</p>
+                        <small class="text-muted">Akumulasi pemeriksaan yang dilakukan</small>
                     </div>
                 </div>
             </div>
