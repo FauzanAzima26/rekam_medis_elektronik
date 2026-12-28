@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Pembayaran;
 use App\Models\Pemeriksaan;
 use App\Models\Pendaftaran;
 use Illuminate\Http\Request;
@@ -104,6 +105,12 @@ class PemeriksaanController extends Controller
             $pemeriksaan->resepObats()->createMany(
                 $validated['resep'] ?? []
             );
+
+            Pembayaran::create([
+                'pemeriksaan_id' => $pemeriksaan->id,
+                'total_tagihan' => $pemeriksaan->total_tagihan,
+                'status_pembayaran' => 'Belum Lunas',
+            ]);
 
             $pendaftaran = Pendaftaran::findOrFail(
                 $validated['pendaftaran_id']

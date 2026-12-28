@@ -7,7 +7,7 @@
 
         {{-- HEADER --}}
         <div class="mb-6">
-            <h4 class="mb-1">Dashboard OWNER</h4>
+            <h4 class="mb-1">Dashboard</h4>
             <p class="text-muted mb-0">
                 Ringkasan kondisi dan aktivitas operasional klinik.
             </p>

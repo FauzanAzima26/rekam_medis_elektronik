@@ -94,8 +94,7 @@ class KeuanganController extends Controller
 
                 SUM(
                     CASE
-                        WHEN pembayarans.id IS NULL
-                             OR pembayarans.status_pembayaran != 'Lunas'
+                        WHEN pembayarans.status_pembayaran = 'Belum Lunas'
                         THEN 1
                         ELSE 0
                     END
