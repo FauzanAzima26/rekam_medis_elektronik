@@ -102,7 +102,7 @@ use Illuminate\Support\Facades\Auth;
         <li class="menu-item {{ request()->routeIs('arsip.*') ? 'active' : '' }}">
             <a href="{{ route('arsip.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-app-window"></i>
-                <div data-i18n="Arsip">Arsip</div>
+                <div data-i18n="Baru Dihapus">Baru Dihapus</div>
             </a>
         </li>
         @endif
